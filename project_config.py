@@ -20,3 +20,10 @@ PROJECTS = {
     52: project("Enterprise Policy Lifecycle Management System", "Track corporate policy versions and review cycles.",
                 [field("version", "Policy version"), field("stage", "Lifecycle stage", "select", ("Draft", "Review", "Approved", "Retired")), DATE], "review"),
 }
+
+# Additional workflow fields
+PROJECTS[52]["fields"].extend([
+    field('approver', 'Approver', 'text', (), ''),
+    field('change', 'Change summary', 'long', (), ''),
+    field('approved_on', 'Approval date', 'date', (), ''),
+])
